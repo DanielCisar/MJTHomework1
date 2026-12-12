@@ -24,7 +24,7 @@ final class BatchSupport {
 
         for (Prompt prompt : prompts) {
             for (Model model : models) {
-                if (!Eligibility.constraintsAreNotMet(prompt, model)) {
+                if (Eligibility.constraintsAreNotMet(prompt, model)) {
                     continue;
                 }
 

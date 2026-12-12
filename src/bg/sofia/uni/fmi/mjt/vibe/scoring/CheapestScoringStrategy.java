@@ -4,7 +4,7 @@ import bg.sofia.uni.fmi.mjt.vibe.entity.Model;
 import bg.sofia.uni.fmi.mjt.vibe.entity.Prompt;
 
 public class CheapestScoringStrategy implements ScoringStrategy {
-    CheapestScoringStrategy() {
+    public CheapestScoringStrategy() {
 
     }
 

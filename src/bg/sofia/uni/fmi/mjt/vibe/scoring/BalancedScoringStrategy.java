@@ -10,7 +10,7 @@ public class BalancedScoringStrategy implements ScoringStrategy {
     private static final double K_3 = 0.3;
     private static final double K_4 = 0.2;
 
-    BalancedScoringStrategy() {
+    public BalancedScoringStrategy() {
 
     }
 

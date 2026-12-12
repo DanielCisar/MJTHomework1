@@ -6,7 +6,7 @@ import bg.sofia.uni.fmi.mjt.vibe.entity.Prompt;
 public class FastestScoringStrategy implements ScoringStrategy {
     private static final double DIVISOR = 1000.0;
 
-    FastestScoringStrategy() {
+    public FastestScoringStrategy() {
 
     }
 
