@@ -1,11 +1,9 @@
 package bg.sofia.uni.fmi.mjt.vibe;
 
 import bg.sofia.uni.fmi.mjt.vibe.entity.BatchAssignment;
-import bg.sofia.uni.fmi.mjt.vibe.entity.Model;
 import bg.sofia.uni.fmi.mjt.vibe.entity.Prompt;
 import bg.sofia.uni.fmi.mjt.vibe.scoring.ScoringStrategy;
 
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
