@@ -6,7 +6,6 @@ import bg.sofia.uni.fmi.mjt.vibe.entity.Model;
 import bg.sofia.uni.fmi.mjt.vibe.entity.Prompt;
 
 import java.util.List;
-import java.util.Map;
 
 final class FleetStatisticsCalculator {
     private final ModelRegistry registry;
@@ -17,24 +16,6 @@ final class FleetStatisticsCalculator {
 
     private int getTotalModels() {
         return registry.size();
-    }
-
-    private Capability returnMostCommonOccurrence(Map<Capability, Integer> capabilityAndCount) {
-        int max = 0;
-        Capability capability = null;
-
-        for (Map.Entry<Capability, Integer> entry : capabilityAndCount.entrySet()) {
-            if (entry.getValue() > max) {
-                max = entry.getValue();
-                capability = entry.getKey();
-            } else if (entry.getValue() == max && capability != null) {
-                if (entry.getKey().compareTo(capability) < 0) {
-                    capability = entry.getKey();
-                }
-            }
-        }
-
-        return capability;
     }
 
     private Capability getMostCommonCapability() {

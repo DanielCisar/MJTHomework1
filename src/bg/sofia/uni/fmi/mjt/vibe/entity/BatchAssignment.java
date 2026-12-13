@@ -10,5 +10,8 @@ public record BatchAssignment(Map<String, String> promptToModel,
         if (promptToModel == null || unassignedPromptIds == null || totalScore < 0) {
             throw new IllegalArgumentException("Constructor was given illegal parameters.");
         }
+
+        promptToModel = Map.copyOf(promptToModel);
+        unassignedPromptIds = List.copyOf(unassignedPromptIds);
     }
 }

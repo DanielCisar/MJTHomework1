@@ -6,7 +6,8 @@ public record FleetStatistics(int totalModels,
                               String cheapestModelId,
                               double averageContextWindow) {
     public FleetStatistics {
-        if (totalModels < 0  || cheapestModelId == null || averageContextWindow < 0) {
+        if (totalModels < 0  || (cheapestModelId != null && cheapestModelId.isBlank())
+                || averageContextWindow < 0) {
             throw new IllegalArgumentException("Constructor was given illegal parameters.");
         }
     }

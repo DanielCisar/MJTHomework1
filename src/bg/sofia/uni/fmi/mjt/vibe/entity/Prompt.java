@@ -9,10 +9,13 @@ public record Prompt(String id,
                      BigDecimal maxCostPerKToken,
                      int maxLatencyMillis) {
     public Prompt {
-        if (id == null || id.isBlank() || requiredCapabilities == null ||
-                requiredCapabilities.isEmpty() || estimatedTokens <= 0 ||
-                maxCostPerKToken.signum() < 0 || maxLatencyMillis < 0) {
+        if (id == null || id.isBlank() || requiredCapabilities == null
+                || requiredCapabilities.isEmpty() || estimatedTokens <= 0
+                || maxCostPerKToken == null || maxCostPerKToken.signum() < 0
+                || maxLatencyMillis < 0) {
             throw new IllegalArgumentException("Constructor was given illegal parameters.");
         }
+
+        requiredCapabilities = Set.copyOf(requiredCapabilities);
     }
 }

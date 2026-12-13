@@ -10,5 +10,7 @@ public record RoutingResult(Prompt prompt,
         if (prompt == null || chosenModel == null || score < 0 || score > 1 || alternatives == null) {
             throw new IllegalArgumentException("Constructor was given illegal parameters.");
         }
+
+        alternatives = List.copyOf(alternatives);
     }
 }
