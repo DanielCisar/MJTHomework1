@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -134,5 +135,16 @@ class ModelTest {
         Model second = new Model("b", CAPABILITIES, COST, 100, 1000, 0.5, 1);
 
         assertNotEquals(first, second, "Models with different ids should not be equal");
+    }
+
+    @Test
+    void testConstructorThrowsWhenCapabilitiesContainNull() {
+        Set<Capability> withNull = new HashSet<>();
+        withNull.add(Capability.CODING);
+        withNull.add(null);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new Model("m", withNull, COST, 100, 1000, 0.5, 1),
+                "Capabilities containing null should be rejected");
     }
 }

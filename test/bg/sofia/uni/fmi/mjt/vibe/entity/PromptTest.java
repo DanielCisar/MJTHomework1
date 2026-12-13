@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -96,5 +97,16 @@ class PromptTest {
         assertThrows(UnsupportedOperationException.class,
                 () -> prompt.requiredCapabilities().add(Capability.VISION),
                 "The required capabilities returned by the prompt should be unmodifiable");
+    }
+
+    @Test
+    void testConstructorThrowsWhenRequiredCapabilitiesContainNull() {
+        Set<Capability> withNull = new HashSet<>();
+        withNull.add(Capability.CODING);
+        withNull.add(null);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new Prompt("p", withNull, TOKENS, MAX_COST, MAX_LATENCY),
+                "Required capabilities containing null should be rejected");
     }
 }

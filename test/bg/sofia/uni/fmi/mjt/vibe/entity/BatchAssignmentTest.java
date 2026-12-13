@@ -91,4 +91,24 @@ class BatchAssignmentTest {
         assertEquals(List.of("a", "b", "c"), assignment.unassignedPromptIds(),
                 "The copy should keep the input order, not sort it");
     }
+
+    @Test
+    void testConstructorThrowsWhenPromptToModelContainsNullValue() {
+        Map<String, String> withNull = new HashMap<>();
+        withNull.put("p1", null);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new BatchAssignment(withNull, List.of(), 0.0),
+                "promptToModel with a null value should be rejected");
+    }
+
+    @Test
+    void testConstructorThrowsWhenUnassignedPromptIdsContainNull() {
+        List<String> withNull = new ArrayList<>();
+        withNull.add(null);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new BatchAssignment(Map.of(), withNull, 0.0),
+                "unassignedPromptIds containing null should be rejected");
+    }
 }

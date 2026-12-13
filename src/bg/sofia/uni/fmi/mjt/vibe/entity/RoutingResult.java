@@ -7,10 +7,12 @@ public record RoutingResult(Prompt prompt,
                             double score,
                             List<Model> alternatives) {
     public RoutingResult {
-        if (prompt == null || chosenModel == null || score < 0 || score > 1 || alternatives == null) {
+        if (prompt == null || chosenModel == null || score < 0 ||
+                score > 1 || alternatives == null) {
             throw new IllegalArgumentException("Constructor was given illegal parameters.");
         }
 
+        CollectionValidator.requireNoNulls(alternatives);
         alternatives = List.copyOf(alternatives);
     }
 }

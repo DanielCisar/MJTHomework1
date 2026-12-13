@@ -19,6 +19,7 @@ public record Model(String id,
             throw new IllegalArgumentException("Constructor was given illegal parameters.");
         }
 
+        CollectionValidator.requireNoNulls(capabilities);
         capabilities = Set.copyOf(capabilities);
     }
 

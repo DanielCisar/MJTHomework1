@@ -138,4 +138,21 @@ class ModelRegistryTest {
         }
         return ids;
     }
+
+    @Test
+    void testHasEligibleModelIsTrueWhenSomeModelIsEligible() {
+        registry.add(model("coding", Capability.CODING));
+        registry.add(model("vision", Capability.VISION));
+        Prompt needsVision = new Prompt("p", Set.of(Capability.VISION), 100, new BigDecimal("10"), 1000);
+
+        assertTrue(registry.hasEligibleModel(needsVision), "The VISION model is eligible");
+    }
+
+    @Test
+    void testHasEligibleModelIsFalseWhenNoneIsEligible() {
+        registry.add(model("coding", Capability.CODING));
+        Prompt needsVision = new Prompt("p", Set.of(Capability.VISION), 100, new BigDecimal("10"), 1000);
+
+        assertFalse(registry.hasEligibleModel(needsVision), "No model has VISION");
+    }
 }

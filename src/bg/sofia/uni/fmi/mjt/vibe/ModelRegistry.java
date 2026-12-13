@@ -41,6 +41,16 @@ final class ModelRegistry {
         return Collections.unmodifiableCollection(models.values());
     }
 
+    boolean hasEligibleModel(Prompt prompt) {
+        for (Model model : models.values()) {
+            if (!constraintsAreNotMet(prompt, model)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     List<Model> eligibleFor(Prompt prompt) {
         List<Model> eligibleModels = new ArrayList<>();
 

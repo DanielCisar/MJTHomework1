@@ -7,7 +7,7 @@ import bg.sofia.uni.fmi.mjt.vibe.entity.Prompt;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
@@ -22,7 +22,8 @@ final class CapabilityGapAnalyzer {
     }
 
     private Set<Capability> buildFleetCapabilitiesSet() {
-        Set<Capability> fleetCapabilities = new HashSet<>();
+        Set<Capability> fleetCapabilities = EnumSet.noneOf(Capability.class);
+
         for (Model model : registry.all()) {
             fleetCapabilities.addAll(model.capabilities());
         }
@@ -51,7 +52,7 @@ final class CapabilityGapAnalyzer {
         Set<Capability> fleetCapabilities = buildFleetCapabilitiesSet();
 
         for (Prompt prompt : prompts) {
-            if (!registry.eligibleFor(prompt).isEmpty()) {
+            if (registry.hasEligibleModel(prompt)) {
                 continue;
             }
 

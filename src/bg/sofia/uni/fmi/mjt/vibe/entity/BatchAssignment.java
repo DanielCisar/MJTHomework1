@@ -11,6 +11,10 @@ public record BatchAssignment(Map<String, String> promptToModel,
             throw new IllegalArgumentException("Constructor was given illegal parameters.");
         }
 
+        CollectionValidator.requireNoNulls(promptToModel.keySet());
+        CollectionValidator.requireNoNulls(promptToModel.values());
+        CollectionValidator.requireNoNulls(unassignedPromptIds);
+
         promptToModel = Map.copyOf(promptToModel);
         unassignedPromptIds = List.copyOf(unassignedPromptIds);
     }

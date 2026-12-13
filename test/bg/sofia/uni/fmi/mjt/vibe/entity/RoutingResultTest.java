@@ -95,4 +95,13 @@ public class RoutingResultTest {
                 "The alternatives returned by the result should be unmodifiable");
     }
 
+    @Test
+    void testConstructorThrowsWhenAlternativesContainNull() {
+        List<Model> withNull = new ArrayList<>();
+        withNull.add(null);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new RoutingResult(prompt, chosen, 0.5, withNull),
+                "Alternatives containing null should be rejected");
+    }
 }

@@ -16,6 +16,7 @@ public record Prompt(String id,
             throw new IllegalArgumentException("Constructor was given illegal parameters.");
         }
 
+        CollectionValidator.requireNoNulls(requiredCapabilities);
         requiredCapabilities = Set.copyOf(requiredCapabilities);
     }
 }
