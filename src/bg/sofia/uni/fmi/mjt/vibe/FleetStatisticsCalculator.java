@@ -48,10 +48,6 @@ final class FleetStatisticsCalculator {
         for (Model model : registry.all()) {
             if (cheapest == null || model.costPerKToken().compareTo(cheapest.costPerKToken()) < 0) {
                 cheapest = model;
-            } else if (model.costPerKToken().compareTo(cheapest.costPerKToken()) == 0) {
-                if (model.id().compareTo(cheapest.id()) < 0) {
-                    cheapest = model;
-                }
             }
         }
 

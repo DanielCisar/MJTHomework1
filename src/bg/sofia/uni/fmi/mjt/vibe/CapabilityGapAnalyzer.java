@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Set;
 
 import static bg.sofia.uni.fmi.mjt.vibe.Eligibility.latencyCostTokensAreNotMet;
+import static bg.sofia.uni.fmi.mjt.vibe.Eligibility.returnSingleMissingCapability;
 
 final class CapabilityGapAnalyzer {
     private final ModelRegistry registry;
@@ -43,21 +44,6 @@ final class CapabilityGapAnalyzer {
         Collections.sort(capabilityGapList);
 
         return capabilityGapList;
-    }
-
-    private Capability returnSingleMissingCapability(Prompt prompt, Model model) {
-        Capability toAdd = null;
-
-        for (Capability capability : prompt.requiredCapabilities()) {
-            if (!model.capabilities().contains(capability)) {
-                if (toAdd != null) {
-                    return null;
-                }
-                toAdd = capability;
-            }
-        }
-
-        return toAdd;
     }
 
     List<CapabilityGap> analyzeCapabilityGaps(List<Prompt> prompts, int limit) {

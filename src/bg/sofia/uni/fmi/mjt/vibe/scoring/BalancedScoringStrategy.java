@@ -16,6 +16,10 @@ public class BalancedScoringStrategy implements ScoringStrategy {
 
     @Override
     public double score(Model model, Prompt prompt) {
+        if (model == null || prompt == null) {
+            throw new IllegalArgumentException("Model and prompt must not be null");
+        }
+
         double costScore = 1.0 / (1.0 + model.costPerKToken().doubleValue());
         double speedScore = 1.0 / (1.0 + model.latencyMillis() / DIVISOR);
         double qualityScore = model.qualityScore();
